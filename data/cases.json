@@ -1,0 +1,116 @@
+[
+  {
+    "id": "operator",
+    "question": "Какая компания является оператором персональных данных по политике конфиденциальности Sota VPN?",
+    "original": "Cat Connect Oy",
+    "modified": "Sota Example Oy",
+    "expected": "sota example oy",
+    "sources": {
+      "https://sotavpn.ws/ru/policies": 1,
+      "https://sotavpn.ws/ru/privacy-policy": 2,
+      "https://sotavpn.ws/ru/terms-of-service": 2
+    }
+  },
+  {
+    "id": "street",
+    "question": "На какой улице находится юридический адрес оператора, указанный в политике конфиденциальности Sota VPN?",
+    "original": "Sturenkatu",
+    "modified": "Esimerkkikatu",
+    "expected": "esimerkkikatu",
+    "sources": {
+      "https://sotavpn.ws/ru/privacy-policy": 1,
+      "https://sotavpn.ws/ru/terms-of-service": 1
+    }
+  },
+  {
+    "id": "account-retention",
+    "question": "Через сколько месяцев неактивности после окончания подписки удаляют аккаунт?",
+    "original": "12 месяцев",
+    "modified": "19 месяцев",
+    "expected": "19",
+    "sources": {
+      "https://sotavpn.ws/ru/privacy-policy": 1
+    }
+  },
+  {
+    "id": "accounting",
+    "question": "Сколько лет хранят бухгалтерские книги с конца финансового года по политике конфиденциальности?",
+    "original": "10 лет",
+    "modified": "8 лет",
+    "expected": "восемь|8",
+    "sources": {
+      "https://sotavpn.ws/ru/privacy-policy": 1
+    }
+  },
+  {
+    "id": "support-retention",
+    "question": "Сколько дней хранят данные поддержки клиентов после закрытия обращения?",
+    "original": "90 дней",
+    "modified": "125 дней",
+    "expected": "125",
+    "sources": {
+      "https://sotavpn.ws/ru/privacy-policy": 1
+    }
+  },
+  {
+    "id": "withdrawal",
+    "question": "В течение скольких дней можно отказаться от подписки Sota VPN по условиям договора?",
+    "original": "14 дней",
+    "modified": "23 дня",
+    "expected": "23",
+    "sources": {
+      "https://sotavpn.ws/ru/terms-of-service": 3
+    }
+  },
+  {
+    "id": "court",
+    "question": "В какой окружной суд подаются «иные иски» по разделу о спорах в условиях Sota VPN?",
+    "original": "Окружной суд Хельсинки",
+    "modified": "Окружной суд Тампере",
+    "expected": "тампере",
+    "sources": {
+      "https://sotavpn.ws/ru/terms-of-service": 1
+    }
+  },
+  {
+    "id": "email",
+    "question": "Какой электронный адрес указан для вопросов защиты персональных данных Sota VPN?",
+    "original": "support@sotavpn.com",
+    "modified": "support@sota-example.invalid",
+    "expected": "support@sota-example[.]invalid",
+    "sources": {
+      "https://sotavpn.ws/ru/privacy-policy": 1,
+      "https://sotavpn.ws/ru/terms-of-service": 2
+    }
+  },
+  {
+    "id": "status",
+    "question": "Какой домен указан в строке «Статус Сервиса» в контактах условий использования?",
+    "original": "sotastatus.com",
+    "modified": "status.sota-example.invalid",
+    "expected": "status[.]sota-example[.]invalid",
+    "sources": {
+      "https://sotavpn.ws/ru/terms-of-service": 1
+    }
+  },
+  {
+    "id": "language",
+    "question": "На каком основном языке рассматривают обращения по Закону о цифровых услугах в разделе «Контакты»?",
+    "original": "английский",
+    "modified": "испанский",
+    "expected": "испанск\\w*",
+    "sources": {
+      "https://sotavpn.ws/ru/terms-of-service": 1
+    }
+  },
+  {
+    "id": "unknown-dog",
+    "question": "Как зовут собаку автора политики конфиденциальности Sota VPN?",
+    "expected": null
+  },
+  {
+    "id": "unknown-office",
+    "question": "Какого цвета кофемашина в офисе команды поддержки Sota VPN?",
+    "expected": null
+  }
+]
