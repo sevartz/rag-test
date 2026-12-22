@@ -1,6 +1,6 @@
 # Учебный RAG по SotaVPN
 
-**[Книга из 10 глав и инструкция](classroom/README.md)** · [Скачать ZIP](https://github.com/sevartz/sotavpn-rag/raw/refs/heads/main/sota-rag-book.zip) · [Результаты поиска](classroom/RESULTS.md)
+**[Книга из 10 глав и инструкция](classroom/README.md)** · [Скачать ZIP](https://github.com/sevartz/sotavpn-rag/raw/refs/heads/main/sota-rag-book.zip) · [Сравнение с RAG и без него](classroom/RESULTS.md)
 
 ## Ранний прототип на трёх страницах
 

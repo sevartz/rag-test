@@ -1,5 +1,6 @@
 """Validate the saved search and package the current classroom run."""
 import json
+import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -8,7 +9,7 @@ from book_rag import ROOT, find_fact, index_book, read_book
 
 FILES = ['README.md', 'book.md', 'CHANGES.md', 'cases.json', 'RESULTS.md',
          'retrieval.jsonl', 'volume.json', 'book_rag.py', 'rag.py',
-         'requirements.txt', 'package_book.py']
+         'requirements.txt', 'package_book.py', 'evaluate_mlx.py']
 
 
 def cell(value):
@@ -51,10 +52,33 @@ def main():
               f'Изменённый факт найден в первых четырёх фрагментах для {found} из 10 вопросов.',
               'В некоторых разделах встречаются исходные значения. Вопросы уточняют, по какому источнику отвечать.', '']
     if evaluation.exists():
-        report.extend([f"Модель прогона — {cell(records[0]['model'])}. [Полный журнал](evaluation.jsonl)", '',
-                       '| Вопрос | Без RAG | С RAG |', '|---|---|---|'])
+        known = [r for r in records if r['expected']]
+        unknown = [r for r in records if not r['expected']]
+        baseline = sum(r['baseline_ok'] for r in known)
+        drafts = sum(bool(re.search(
+            r"(?<![\w.])(?:" + r["expected"] + r")(?!\w)",
+            r["trace"].get("draft", "").split("|", 1)[-1], re.I
+        )) for r in known)
+        correct = sum(r['rag_ok'] for r in known)
+        refusals = sum(r['rag_ok'] for r in unknown)
+        report.extend([
+            f"Модель прогона — {cell(records[0]['model'])}. [Полный журнал](evaluation.jsonl)", '',
+            f"- Без RAG учебное значение встретилось в {baseline} из 10 ответов.",
+            f"- С RAG до проверки ссылок модель назвала учебное значение в {drafts} из 10 ответов.",
+            f"- С RAG учебное значение и ссылка на фрагмент с ним совпали в {correct} из 10 ответов.",
+            f"- На два вопроса без данных система корректно отказалась отвечать в {refusals} из 2 случаев.", '',
+            "Каждый вопрос задан в отдельном контексте. В первом режиме модель видит только вопрос и краткую инструкцию. "
+            "Во втором она получает четыре фрагмента, затем система проверяет подтверждение и при необходимости запрашивает цитату. "
+            "Журнал сохраняет исходный ответ модели в поле trace.draft и итог проверки в rag. "
+            "Совпадение с учебной правкой проверяется по шаблону из cases.json. "
+            "Это проверка конкретных замен на фиксированных вопросах.", '',
+            '| Вопрос | Учебное значение | Без RAG | С RAG до проверки | С RAG после проверки | Совпадение с RAG |',
+            '|---|---|---|---|---|---|',
+        ])
         for record in records:
-            report.append(f"| {cell(record['question'])} | {cell(record['baseline'])} | {cell(record['rag'])} |")
+            expected = record.get('modified', 'Нет данных')
+            result = 'Да' if record['rag_ok'] else 'Нет'
+            report.append(f"| {cell(record['question'])} | {cell(expected)} | {cell(record['baseline'])} | {cell(record['trace'].get('draft', '—'))} | {cell(record['rag'])} | {result} |")
     else:
         report.append('Для сравнения ответов и проверки двух отказов требуется прогон через API.')
     report.extend(['', '## Результаты поиска', '', *table, '', '[Полный журнал поиска](retrieval.jsonl)', ''])
