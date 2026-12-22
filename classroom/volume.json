@@ -1,0 +1,19 @@
+{
+  "records": {
+    "site": 38,
+    "quick": 261,
+    "chat": 11,
+    "notes": 4
+  },
+  "body_characters": {
+    "site": 156848,
+    "quick": 120797,
+    "chat": 3094,
+    "notes": 2260
+  },
+  "deduplicated_quick_replies": 6,
+  "characters_with_spaces": 282999,
+  "book_total_characters": 308455,
+  "book_total_without_whitespace": 263381,
+  "body_characters_without_whitespace": 242126
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "devices",
+    "chapter": "01. Сервис, возможности и FAQ",
+    "source": "https://sotavpn.ws/ru/faq",
+    "original": "10 устройств",
+    "modified": "14 устройств",
+    "expected": "14",
+    "question": "На скольких устройствах сразу работает подписка по вопросу FAQ «Могу ли я использовать одну подписку Sota VPN на нескольких устройствах?»"
+  },
+  {
+    "id": "yearly-price",
+    "chapter": "02. Подписка, тарифы, платежи и бонусы",
+    "source": "https://sotavpn.ws/ru/pricing",
+    "original": "37,99 €",
+    "modified": "47,99 €",
+    "expected": "47[,.]99",
+    "question": "Сколько евро стоит подписка Sota VPN на 12 месяцев с пометкой «Самый выгодный» на странице «Тарифы»?"
+  },
+  {
+    "id": "key-download",
+    "chapter": "03. Личный кабинет, ключи и устройства",
+    "source": "https://sotavpn.ws/ru/guides/dashboard",
+    "original": "Скачать .txt",
+    "modified": "Скачать ключ",
+    "expected": "скачать ключ",
+    "question": "Как называется кнопка скачивания файла ключа в руководстве по входу в личный кабинет Sota VPN?"
+  },
+  {
+    "id": "apple-store",
+    "chapter": "04. Установка на компьютерах, телефонах и телевизорах",
+    "source": "https://sotavpn.ws/ru/instructions/tv",
+    "original": "App Store",
+    "modified": "Sota TV Store",
+    "expected": "Sota TV Store",
+    "question": "Какой магазин нужно открыть первым шагом на Apple TV по инструкции Sota Connect для TV?"
+  },
+  {
+    "id": "windows-dns",
+    "chapter": "05. Настройки приложения, DNS и маршрутизация",
+    "source": "https://sotavpn.ws/ru/guides/windows-app",
+    "original": "Cloudflare (1.1.1.1)",
+    "modified": "Учебный DNS (192.0.2.53)",
+    "expected": "Учебный DNS|192\\.0\\.2\\.53",
+    "question": "Какой DNS-сервер стоит по умолчанию в обзоре настроек Sota Connect для Windows?"
+  },
+  {
+    "id": "heartbeat-code",
+    "chapter": "06. Диагностика ошибок и быстрые ответы поддержки",
+    "source": "Техническая заметка № 9",
+    "original": "E1004",
+    "modified": "E1084",
+    "expected": "E1084",
+    "question": "Какой код ошибки на iPhone указан в разборе случая с сообщением «API heartbeat failed on every domain»?"
+  },
+  {
+    "id": "status-host",
+    "chapter": "07. Статус сервиса и каналы поддержки",
+    "source": "https://sotavpn.ws/ru/guides/status",
+    "original": "sotastatus.com",
+    "modified": "status.sota-example.invalid",
+    "expected": "status\\.sota-example\\.invalid",
+    "question": "Какой домен в гайде проверки статуса серверов надо добавить в закладки, чтобы посмотреть список серверов и их загрузку?"
+  },
+  {
+    "id": "business-id",
+    "chapter": "08. Компания и публичные реквизиты",
+    "source": "https://sotavpn.ws/ru/guides/company",
+    "original": "3586838-7",
+    "modified": "7654321-0",
+    "expected": "7654321-0",
+    "question": "Какой Y-tunnus указан у владельца Cat Connect Oy в гайде о компании, которая делает Sota VPN?"
+  },
+  {
+    "id": "retention",
+    "chapter": "09. Политика конфиденциальности",
+    "source": "https://sotavpn.ws/ru/privacy-policy",
+    "original": "90 дней",
+    "modified": "125 дней",
+    "expected": "125",
+    "question": "Сколько дней политика конфиденциальности отводит на хранение данных поддержки клиентов после закрытия обращения?"
+  },
+  {
+    "id": "court",
+    "chapter": "10. Условия использования",
+    "source": "https://sotavpn.ws/ru/terms-of-service",
+    "original": "Окружной суд Хельсинки",
+    "modified": "Окружной суд Тампере",
+    "expected": "Тампере",
+    "question": "В какой окружной суд подаются «иные иски» в разделе 15.2 условий использования Sota VPN?"
+  },
+  {
+    "id": "unknown-floor",
+    "question": "На каком этаже офиса Cat Connect Oy стоит кофемашина сотрудников поддержки?",
+    "expected": ""
+  },
+  {
+    "id": "unknown-pet",
+    "question": "Как зовут домашнюю собаку автора политики конфиденциальности Sota VPN?",
+    "expected": ""
+  }
+]
